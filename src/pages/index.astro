@@ -11,37 +11,47 @@ import Briefcase from '@assets/icons/Briefcase.astro';
 import Code from '@assets/icons/Code.astro';
 import Projects from '@components/Projects.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
-<Layout title="Portafolio de Fredy - Desarrollador Web">
-	
+<Layout
+	title="Freddy Jair | Desarrollador Full Stack Freelance"
+	description="Desarrollador full stack con experiencia en aplicaciones web, APIs e integración de sistemas. Laravel, Node.js, ASP.NET, React Native y bases de datos SQL."
+>
 	<main class="px-4">
 		<SectionContainer class="py-16 md:py-36">
-			<h1 class="text-white text-3xl lg:text-4xl font-bold flex flex-row gap-x-4 pb-6 lg:pb-10">
-				Hola, soy Fredy 
-				<a href="https://www.linkedin.com/in/freddiejair" target="_blank" rel="noopener" class="flex justify-center items-center">
-					<Badge>Disponible para trabajar</Badge>
+			<h1 class="text-white text-3xl lg:text-4xl font-bold flex flex-wrap items-center gap-4 pb-6 lg:pb-10">
+				Hola, soy Freddy
+				<a href="#contacto" class="flex justify-center items-center">
+					<Badge>Disponible para proyectos freelance</Badge>
 				</a>
 			</h1>
 
 			<h2 class="text-xl lg:text-2xl text-wrap max-w-[700px]">
-				Recien egresado con 2 años de experiencia. Desarrollador y Programador Web. Del Estado de México. Con conocimientos en Laravel, .NET Core, Python, JavaScript, Bootstrap, Tailwind, Astro, Angular 19, Bases de Datos SQL y SQL Server
+				Desarrollador de software full stack
 			</h2>
+			<p class="text-lg text-gray-300 max-w-[700px] mt-4">
+				Construyo aplicaciones web, APIs e integraciones que ayudan a automatizar procesos de negocio.
+				También desarrollo aplicaciones móviles con React Native.
+			</p>
 
-			<nav class="flex gap-4 mt-8 flex-wrap">
+			<ul class="flex flex-wrap gap-2 mt-5 max-w-[700px]" aria-label="Tecnologías">
+				{['Laravel 12', 'Node.js', 'C# / ASP.NET', 'React Native', 'Kotlin', 'MySQL', 'PostgreSQL', 'SQL Server'].map((technology) => (
+					<li class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-gray-200">{technology}</li>
+				))}
+			</ul>
+
+			<nav class="flex gap-4 mt-8 flex-wrap" aria-label="Redes y contacto">
 				<SocialPill href="https://www.linkedin.com/in/freddiejair">
-					<LinkedIn class="size-4 md:size-6"/>
+					<LinkedIn class="size-4 md:size-6" />
 					LinkedIn
 				</SocialPill>
 				<SocialPill href="https://github.com/ItsFreddie91">
-					<GitHub class="size-4 md:size-6"/>
+					<GitHub class="size-4 md:size-6" />
 					GitHub
 				</SocialPill>
 				<SocialPill href="mailto:freddyjairva@gmail.com">
 					<Mail class="size-4 md:size-6" />
-					freddyjairva@gmail.com
+					Correo
 				</SocialPill>
 			</nav>
 		</SectionContainer>
@@ -49,18 +59,48 @@ import Projects from '@components/Projects.astro';
 		<SectionContainer id="experiencia">
 			<h2 class="text-3xl font-semibold mb-6 flex gap-x-3 items-center">
 				<Briefcase class="size-7" />
-				Experiencia Laboral
+				Experiencia
 			</h2>
 			<Experience />
-		</SectionContainer> 
-		
+		</SectionContainer>
+
 		<SectionContainer id="proyectos">
 			<h2 class="text-3xl font-semibold mb-6 flex gap-x-3 items-center">
-				<Code />
-				Proyectos
+				<Code class="size-7" />
+				Proyectos destacados
 			</h2>
 			<Projects />
-		</SectionContainer> 
+		</SectionContainer>
 
+		<SectionContainer id="sobre-mi">
+			<h2 class="text-3xl font-semibold mb-6">Sobre mí</h2>
+			<div class="max-w-[740px] space-y-4 text-lg text-gray-300">
+				<p>
+					Soy desarrollador de software full stack. He trabajado en aplicaciones a la medida,
+					pruebas, soporte a usuarios, análisis de datos y mantenimiento de bases de datos.
+				</p>
+				<p>
+					Me interesan especialmente los proyectos que conectan sistemas y reducen trabajo manual:
+					por ejemplo, integraciones entre aplicaciones empresariales y bases de datos.
+				</p>
+			</div>
+		</SectionContainer>
+
+		<SectionContainer id="contacto">
+			<h2 class="text-3xl font-semibold mb-4">¿Hablamos de tu proyecto?</h2>
+			<p class="text-lg text-gray-300 mb-6 max-w-[700px]">
+				Si necesitas una aplicación web, una API o una integración entre sistemas, escríbeme y cuéntame qué quieres resolver.
+			</p>
+			<nav class="flex gap-4 flex-wrap" aria-label="Contacto">
+				<SocialPill href="mailto:freddyjairva@gmail.com">
+					<Mail class="size-4 md:size-6" />
+					Contactar por correo
+				</SocialPill>
+				<SocialPill href="https://www.linkedin.com/in/freddiejair">
+					<LinkedIn class="size-4 md:size-6" />
+					LinkedIn
+				</SocialPill>
+			</nav>
+		</SectionContainer>
 	</main>
 </Layout>
