@@ -1,22 +1,29 @@
 ---
 import ExperienceItem from "@components/ExperienceItem.astro";
 
-const EXPERIENCE = [{
-    title: "Application UI code in Tailwind CSS",
-    date: "February 2022",
-    description:
-        "Get access to over 20+ pages including a dashboard layout, charts, kanban board, calendar, and pre-order E-commerce & Marketing pages.",
-    link: "#",
-}];
+const EXPERIENCE = [
+    {
+        title: "Programador Full Stack · Tres Guerras Logistics",
+        date: "Septiembre 2026 – Actualidad",
+        description: "Actualmente trabajo como programador full stack."
+    },
+    {
+        title: "Programador Full Stack · VIDESA MX",
+        date: "Mayo 2025 – Septiembre 2026",
+        description: "Desarrollo de software a la medida, pruebas unitarias y soporte a usuarios; también realicé tareas de análisis de datos y mantenimiento de bases de datos."
+    },
+    {
+        title: "Desarrollador web freelance",
+        date: "Enero 2024 – Actualidad",
+        description: "Desarrollo y mantenimiento de aplicaciones web, con trabajo en funcionalidades, conexión con bases de datos, integración de APIs y corrección de errores."
+    }
+];
 ---
 
 <ol class="relative border-s border-gray-200 dark:border-gray-700 ml-3">
-    {
-        EXPERIENCE.map(experience =>(
-            <li class="mb-10 ms-4">
-                <ExperienceItem {...experience}/>
-            </li>
-        ))
-    }
-    
+    {EXPERIENCE.map((experience) => (
+        <li class="mb-10 ms-4">
+            <ExperienceItem {...experience} />
+        </li>
+    ))}
 </ol>

@@ -4,9 +4,19 @@ import "@styles/global.css";
 import '@fontsource-variable/onest'
 import Footer from "@components/Footer.astro";
 
+interface Props {
+    title: string;
+    description?: string;
+}
+
+const {
+    title,
+    description = "Portafolio de Freddy Jair, desarrollador de software full stack. Aplicaciones web, APIs e integración de sistemas."
+} = Astro.props;
+
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
-	? import.meta.env.BASE_URL
-	: `${import.meta.env.BASE_URL}/`;
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`;
 ---
 
 <!doctype html>
@@ -14,8 +24,9 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content={description} />
 		<link rel="icon" type="image/svg+xml" href={`${baseUrl}favicon.svg`} />
-		<title>Portafolio de Fredy - Desarrollador Web</title>
+		<title>{title}</title>
 	</head>
 	<body class="relative text-black dark:text-white">
 		<div

@@ -1,54 +1,57 @@
 ---
-import Bootstrap from "@assets/icons/Bootstrap.astro"
-import Laravel from "@assets/icons/Laravel.astro"
-
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     ? import.meta.env.BASE_URL
     : `${import.meta.env.BASE_URL}/`;
 
-const TAGS = {
-    LARAVEL: {
-        name: 'Laravel',
-        class: 'bg-black text-white',
-        icon: Laravel,
-    },
-    BOOTSTRAP: {
-        name: 'Bootstrap',
-        class: 'bg-purple-500 text-white',
-        icon: Bootstrap,
-    }
-}
-
 const PROJECTS = [
     {
-        title:'Gestor de Inventarios',
-        description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus, congue vel laoreet ac, dictum vitae odio. Maecenas nec enim eget felis facilisis fermentum.',
-        link: '#',
-        github: '#',
+        title: 'BotSAE — integración SAE y MySQL',
+        description: 'Bot en Python que sincroniza datos entre SAE (Firebird) y MySQL, incluyendo facturas, clientes y productos. Tiene ejecución programada y modo de ejecución única.',
+        github: 'https://github.com/ItsFreddie91/BotSAE',
+        tags: ['Python', 'Firebird', 'MySQL']
+    },
+    {
+        title: 'Videsa 360 — aplicación móvil',
+        description: 'Aplicación móvil colaborativa para la gestión de servicios. Mi contribución incluye componentes de formularios para datos de equipos y ajustes a las pantallas de servicios.',
+        github: 'https://github.com/FreddieVen/Videsa-Movil',
+        tags: ['React Native', 'Expo']
+    },
+    {
+        title: 'Gestor de inventarios',
+        description: 'Aplicación web de gestión de inventario desarrollada con Laravel y Bootstrap.',
+        github: 'https://github.com/ItsFreddie91/gestor_Inventario',
         image: `${baseUrl}projects/gestor1.jpg`,
-        tags: [TAGS.LARAVEL,TAGS.BOOTSTRAP]
+        tags: ['Laravel', 'Bootstrap']
     }
-]
+];
 ---
 
-{
-    PROJECTS.map(({title, description, tags, link, github, image}) => (
-        <article>
-            <h3 class="text-2xl font-semibold text-yellow-200 mb-2">{title}</h3>
-            <p class="text-lg mb-4 text-pretty">{description}</p>
-            <ul class="flex gap-x-2 flex-row mb-2">
-                {
-                    tags.map(tag => (
-                        <li>
-                            <span class={`flex gap-x-2 rounded-full text-xs ${tag.class} py-1 px-2`}>
-                                <tag.icon class="size-4" />
-                                {tag.name}
-                            </span>
-                        </li>
-                    ))
-                }
+<div class="grid gap-6">
+    {PROJECTS.map(({ title, description, tags, github, image }) => (
+        <article class="rounded-2xl border border-white/10 bg-white/[0.03] p-5 md:p-6">
+            <h3 class="text-2xl font-semibold text-yellow-200 mb-3">{title}</h3>
+            <p class="text-lg mb-4 text-pretty text-gray-300">{description}</p>
+            <ul class="flex flex-wrap gap-2 mb-5" aria-label={`Tecnologías de ${title}`}>
+                {tags.map((tag) => (
+                    <li class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-gray-200">{tag}</li>
+                ))}
             </ul>
-            <img class="rounded shadow-2xl shadow-white/10" src={image} alt={`captura de pantalla del Proyecto ${title}`} />
+            {image && (
+                <img
+                    class="rounded-xl shadow-2xl shadow-white/10 mb-5"
+                    src={image}
+                    alt={`Captura del proyecto ${title}`}
+                    loading="lazy"
+                />
+            )}
+            <a
+                href={github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white hover:bg-white/10"
+            >
+                Ver código en GitHub
+            </a>
         </article>
-    ))
-}
+    ))}
+</div>
